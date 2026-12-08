@@ -1,17 +1,12 @@
-describe('08-Teste validando checkbox', () => {
+import { checkboxesPage } from 'cypress/pages/checkboxes.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-008', () => {
     beforeEach(() => {
-        cy.visit('/');
-        cy.get('ul > :nth-child(6) > a').should('contain.text', 'Checkboxes').click();
+        checkboxesPage.abrir();
     });
 
-    it('Validando os checkbox', () => {
-        cy.allureSeverity('normal');
-
-        cy.get('h3').should('contain.text', 'Checkboxes');
-        cy.get('#checkboxes > :nth-child(1)').should('not.be.checked').click();
-        cy.get('#checkboxes > :nth-child(3)').should('be.checked').click();
-
-        cy.get('[type="checkbox"]').eq(0).check();
-        cy.get('[type="checkbox"]').eq(1).check();
+    registrarCaso('WEB-008-01', () => {
+        checkboxesPage.exercitar();
     });
 });

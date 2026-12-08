@@ -1,19 +1,18 @@
-describe('06-Teste validando imagem quebrada', () => {
+import { validarImagemCarregada, validarImagemQuebrada } from 'cypress/assertions/ui.assertions';
+import { brokenImagesPage } from 'cypress/pages/brokenImages.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-006', () => {
     beforeEach(() => {
-        cy.visit('/');
-        cy.get('ul > :nth-child(4) > a').should('contain.text', 'Broken Images').click();
+        brokenImagesPage.abrir();
     });
 
-    it('Validando se a imagem possui img', () => {
-        cy.allureSeverity('minor');
-
-        cy.get('[src="img/avatar-blank.jpg"]').should('be.visible').and('have.prop', 'naturalWidth').should('be.greaterThan', 0);
+    registrarCaso('WEB-006-01', () => {
+        validarImagemCarregada('[src="img/avatar-blank.jpg"]');
     });
 
-    it('Validando as imagens quebradas que não possui img na url', () => {
-        cy.allureSeverity('minor');
-
-        cy.get('[src="asdf.jpg"]').should('be.visible').and('have.prop', 'naturalWidth').should('eq', 0);
-        cy.get('[src="hjkl.jpg"]').should('be.visible').and('have.prop', 'naturalWidth').should('eq', 0);
+    registrarCaso('WEB-006-02', () => {
+        validarImagemQuebrada('[src="asdf.jpg"]');
+        validarImagemQuebrada('[src="hjkl.jpg"]');
     });
 });

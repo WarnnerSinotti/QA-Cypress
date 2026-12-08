@@ -1,16 +1,12 @@
-describe('09-Teste validando Context Menu', () => {
+import { contextMenuPage } from 'cypress/pages/contextMenu.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-009', () => {
     beforeEach(() => {
-        cy.visit('/');
-        cy.get('ul > :nth-child(7) > a').should('contain.text', 'Context Menu').click();
+        contextMenuPage.abrir();
     });
 
-    it('Validando os Context Menu', () => {
-        cy.allureSeverity('normal');
-
-        cy.get('h3').should('contain.text', 'Context Menu');
-        cy.get('#hot-spot').rightclick();
-        cy.on('window:alert', (alertText) => {
-            expect(alertText).to.equal('You selected a context menu');
-        });
+    registrarCaso('WEB-009-01', () => {
+        contextMenuPage.abrirMenuDeContexto();
     });
 });

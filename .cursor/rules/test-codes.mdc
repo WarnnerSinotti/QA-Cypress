@@ -1,0 +1,27 @@
+---
+description: Códigos ordenados dos cenários Cypress
+globs: cypress/e2e/**/*.cy.ts
+alwaysApply: false
+---
+
+# Códigos dos testes
+
+Cada spec registra uma suíte e os casos pelo catálogo:
+
+```typescript
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-008', () => {
+    beforeEach(() => {
+        checkboxesPage.abrir();
+    });
+
+    registrarCaso('WEB-008-01', () => {
+        checkboxesPage.exercitar();
+    });
+});
+```
+
+- A suíte do arquivo `08.checkbox.cy.ts` é `WEB-008`.
+- Os casos dessa suíte começam em `WEB-008-01` e seguem sem pular número.
+- Título, severidade e `skip` ficam no catálogo, não no spec.

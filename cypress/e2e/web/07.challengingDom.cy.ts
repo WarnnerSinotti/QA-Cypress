@@ -1,35 +1,20 @@
-describe('07-Teste validando imagem quebrada', () => {
+import { challengingDomPage } from 'cypress/pages/challengingDom.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-007', () => {
     beforeEach(() => {
-        cy.visit('/');
-        cy.get('ul > :nth-child(5) > a').should('contain.text', 'Challenging DOM').click();
+        challengingDomPage.abrir();
     });
 
-    it('Validando os headers da tabela', () => {
-        cy.allureSeverity('normal');
-
-        const header: string[] = ['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet', 'Diceret', 'Action'];
-        let headerCont: number = 0;
-        for (let i = 1; i <= 7; i++) {
-            cy.get(`thead > tr > :nth-child(${i})`).should('include.text', header[headerCont]);
-            headerCont++;
-        }
+    registrarCaso('WEB-007-01', () => {
+        challengingDomPage.validarCabecalhos(['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet', 'Diceret', 'Action']);
     });
 
-    it('Validando segunda coluna', () => {
-        cy.allureSeverity('normal');
-
-        let number: number = 0;
-        for (let i = 1; i <= 9; i++) {
-            cy.get(`tbody > :nth-child(${i}) > :nth-child(2)`).should('include.text', `Apeirian${number}`);
-            number++;
-        }
+    registrarCaso('WEB-007-02', () => {
+        challengingDomPage.validarSegundaColuna();
     });
 
-    it('Validando as cores dos buttons', () => {
-        cy.allureSeverity('trivial');
-
-        cy.get('.button').eq(0).should('have.css', 'background-color').and('eq', 'rgb(43, 166, 203)');
-        cy.get('.button').eq(1).should('have.css', 'background-color').and('eq', 'rgb(198, 15, 19)');
-        cy.get('.button').eq(2).should('have.css', 'background-color').and('eq', 'rgb(93, 164, 35)');
+    registrarCaso('WEB-007-03', () => {
+        challengingDomPage.validarCoresDosBotoes();
     });
 });

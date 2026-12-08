@@ -1,10 +1,10 @@
-describe('03-Teste acessando outro link na mesma guia da utilizacao do cypress', () => {
-    it('Acessando outra url na mesma guia do navegador', () => {
-        cy.allureSeverity('trivial');
+import { abTestingPage } from 'cypress/pages/abTesting.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
 
-        cy.visit('/');
-        cy.get('ul > :nth-child(1)').contains('A/B Testing').click();
-        cy.get('.large-4 > div > a').invoke('removeAttr', 'target').click();
-        cy.get('.hero__title').should('contain.text', 'Elemental Selenium');
+registrarSuite('WEB-003', () => {
+    registrarCaso('WEB-003-01', () => {
+        abTestingPage.abrir();
+        abTestingPage.abrirElementalNaMesmaAba();
+        abTestingPage.validarTituloElemental();
     });
 });

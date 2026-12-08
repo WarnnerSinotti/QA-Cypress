@@ -1,14 +1,12 @@
-describe('Teste de Scroll infinito  ', () => {
+import { infiniteScrollPage } from 'cypress/pages/infiniteScroll.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-028', () => {
     beforeEach(() => {
-        cy.visit('/infinite_scroll');
-        cy.url().should('include', 'infinite_scroll');
+        infiniteScrollPage.abrir();
     });
 
-    it('Validando Scroll', () => {
-        cy.allureSeverity('critical');
-
-        cy.get('h3').should('contain.text', 'Infinite Scroll');
-
-        cy.scrollUntilElementVisible('.jscroll-added', 4);
+    registrarCaso('WEB-028-01', () => {
+        infiniteScrollPage.carregarBlocos();
     });
 });

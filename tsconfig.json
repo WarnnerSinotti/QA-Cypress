@@ -7,8 +7,9 @@
         "lib": ["es6", "dom"],
         "types": ["cypress", "node", "cypress-file-upload", "cypress-real-events", "cypress-plugin-api"],
         "esModuleInterop": true,
+        "skipLibCheck": true,
         "resolveJsonModule": true,
         "noEmit": true
     },
-    "include": ["**/*.ts", "**/*.json", "cypress.config.ts", "./cypress/scripts/*.ts", "cypress/e2e/web/26."]
+    "include": ["**/*.ts", "**/*.json", "cypress.config.ts"]
 }

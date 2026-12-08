@@ -1,31 +1,16 @@
-describe('Teste de Geolocalização', () => {
+import { hoversPage } from 'cypress/pages/hovers.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-027', () => {
     beforeEach(() => {
-        cy.visit('/hovers');
-        cy.url().should('include', 'hovers');
+        hoversPage.abrir();
     });
 
-    it('Validando Houver', () => {
-        cy.allureSeverity('critical');
-
-        cy.get('h3').should('contain.text', 'Hovers');
-
-        for (let index = 0; index < 3; index++) {
-            const userCount = 1 + index;
-            cy.get('.figure').eq(index).realHover().contains(`name: user${userCount}`);
-        }
+    registrarCaso('WEB-027-01', () => {
+        hoversPage.validarNomes();
     });
 
-    it('Acessando profile com Houver', () => {
-        cy.allureSeverity('critical');
-
-        cy.get('h3').should('contain.text', 'Hovers');
-
-        for (let index = 0; index < 3; index++) {
-            const userCount = 1 + index;
-            cy.get('.figure').eq(index).realHover().contains('View profile').click();
-            cy.get('h1').should('have.text', 'Not Found');
-            cy.url().should('include', `users/${userCount}`);
-            cy.go('back');
-        }
+    registrarCaso('WEB-027-02', () => {
+        hoversPage.abrirPerfis();
     });
 });

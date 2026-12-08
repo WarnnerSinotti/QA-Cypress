@@ -1,18 +1,14 @@
 import { assertionAlert } from 'cypress/assertions/assertionsGlobal';
+import { keyPressesPage } from 'cypress/pages/keyPresses.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
 
-describe('Teste de Teclado', () => {
+registrarSuite('WEB-031', () => {
     beforeEach(() => {
-        cy.visit('/key_presses?');
-        cy.url().should('include', '/key_presses?');
+        keyPressesPage.abrir();
     });
 
-    it('Validando Teclado', () => {
-        cy.allureSeverity('critical');
-
-        cy.get('h3').should('contain.text', 'Key Presses');
-
-        cy.get('[id="target"]').should('be.visible').type('Cypress');
-
+    registrarCaso('WEB-031-01', () => {
+        keyPressesPage.digitar('Cypress');
         assertionAlert('S');
     });
 });

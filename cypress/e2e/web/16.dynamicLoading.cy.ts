@@ -1,25 +1,16 @@
-describe('16-Teste validando Dynamic Loading Controls', () => {
+import { dynamicLoadingPage } from 'cypress/pages/dynamicLoading.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-016', () => {
     beforeEach(() => {
-        cy.visit('/');
-        cy.get('ul > :nth-child(14) > a').should('contain.text', 'Dynamic Loading').click();
-        cy.get('h3').should('contain.text', 'Dynamically Loaded Page Elements');
+        dynamicLoadingPage.abrir();
     });
 
-    it('Validando Dynamically Loaded Page Elements', () => {
-        cy.allureSeverity('normal');
-
-        cy.contains('Element on page that is hidden').should('be.exist').click();
-        cy.get('button').should('be.visible').click();
-        cy.get('#loading').should('be.visible');
-        cy.get('#finish > h4').should('be.visible').should('include.text', 'Hello World!');
+    registrarCaso('WEB-016-01', () => {
+        dynamicLoadingPage.carregarElementoOculto();
     });
 
-    it('Validando Textos em Dynamic Loading Controls', () => {
-        cy.allureSeverity('normal');
-
-        cy.contains('Element rendered after the fact').should('be.visible').click();
-        cy.get('button').should('be.visible').click();
-        cy.get('#loading').should('be.visible');
-        cy.get('#finish > h4').should('be.visible').should('include.text', 'Hello World!');
+    registrarCaso('WEB-016-02', () => {
+        dynamicLoadingPage.carregarElementoRenderizado();
     });
 });

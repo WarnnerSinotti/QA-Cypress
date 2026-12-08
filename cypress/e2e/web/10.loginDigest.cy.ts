@@ -1,10 +1,11 @@
-describe('Teste de login com autenticação digest', () => {
-    it.skip('Login com autenticação digest no site The Internet', () => {
-        cy.allureSeverity('critical');
+import { digestAuthPage } from 'cypress/pages/digestAuth.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
 
-        cy.loginDigestAuth('admin', 'admin');
-        cy.visit('https://the-internet.herokuapp.com/digest_auth');
-        cy.get('ul > :nth-child(8) > a').click();
-        cy.contains('Congratulations!').should('be.visible');
+registrarSuite('WEB-010', () => {
+    registrarCaso('WEB-010-01', () => {
+        digestAuthPage.autenticar('admin', 'admin');
+        digestAuthPage.visitar();
+        digestAuthPage.abrirPeloMenu();
+        digestAuthPage.validarSucesso();
     });
 });

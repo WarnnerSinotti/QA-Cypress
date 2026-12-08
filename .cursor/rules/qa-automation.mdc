@@ -1,0 +1,17 @@
+---
+description: Estrutura de automação Cypress com Page Object, asserts e códigos WEB
+alwaysApply: true
+---
+
+# Automação Cypress
+
+Este projeto tem um único agente de QA: `qa-automation`.
+
+- Spec em `cypress/e2e/web/NN.nome.cy.ts` só orquestra o cenário.
+- Seletor e ação ficam em `cypress/pages/*.page.ts`.
+- Assert reutilizável fica em `cypress/assertions/`.
+- Todo cenário entra em `cypress/support/catalog/testCatalog.ts` e usa `registrarSuite` / `registrarCaso`.
+- Código de suíte: `WEB-001`. Código de caso: `WEB-001-01`. O próximo número segue o último do catálogo.
+- O prefixo do arquivo (`01.`) é o mesmo número da suíte.
+
+Não colocar `cy.get` novo dentro de `*.cy.ts`.

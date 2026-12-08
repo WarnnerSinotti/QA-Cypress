@@ -99,6 +99,27 @@
                 "max-lines": ["warn", { "max": 1000 }],
                 "max-lines-per-function": "off"
             }
+        },
+        {
+            "files": ["cypress/pages/**/*.ts"],
+            "rules": {
+                "@typescript-eslint/naming-convention": [
+                    "error",
+                    {
+                        "selector": "classMethod",
+                        "format": ["camelCase"]
+                    },
+                    {
+                        "selector": "variable",
+                        "format": ["camelCase"]
+                    },
+                    {
+                        "selector": "function",
+                        "format": ["camelCase"],
+                        "modifiers": ["global"]
+                    }
+                ]
+            }
         }
     ]
 }

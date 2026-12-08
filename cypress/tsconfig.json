@@ -1,0 +1,8 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "baseUrl": "..",
+        "types": ["cypress", "node", "cypress-file-upload", "cypress-real-events", "cypress-plugin-api"]
+    },
+    "include": ["./**/*.ts"]
+}

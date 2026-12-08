@@ -1,16 +1,12 @@
-describe('Teste de remover ação de nova janela com cypress', () => {
+import { windowsPage } from 'cypress/pages/windows.page';
+import { registrarCaso, registrarSuite } from 'cypress/support/catalog/registrarTeste';
+
+registrarSuite('WEB-032', () => {
     beforeEach(() => {
-        cy.visit('/windows');
-        cy.url().should('include', '/windows');
+        windowsPage.abrir();
     });
 
-    it('Validando Teclado', () => {
-        cy.allureSeverity('critical');
-
-        cy.get('h3').should('contain.text', 'Opening a new window');
-
-        cy.get('a[href="/windows/new"]').invoke('removeAttr', 'target').click();
-
-        cy.get('h3').should('contain.text', 'New Window');
+    registrarCaso('WEB-032-01', () => {
+        windowsPage.abrirNaMesmaAba();
     });
 });
